@@ -61,6 +61,22 @@ img,svg{ display:block; max-width:100%; }
 .navlink::after{ content:""; position:absolute; left:0; bottom:-6px; height:2px; width:100%; background:#5C1A22; transform:scaleX(0); transform-origin:center; transition:transform .45s var(--ease); }
 .navlink:hover::after, .navlink.active::after{ transform:scaleX(1); }
 
+/* ---------- Mobile menu overlay ----------
+   #mobile-menu è position:fixed e vive dentro <header id="nav">.
+   Dopo lo scroll, #nav.scrolled applica backdrop-filter, che rende la
+   navbar un "containing block" per i figli fixed: il menu non si ancora
+   più al viewport ma alla barra, perciò sfondo scuro e pannello coprono
+   solo l'altezza della navbar e il testo si confonde col contenuto.
+   Mentre il menu è aperto disattiviamo il backdrop-filter della navbar
+   (comunque coperta dall'overlay) così il menu torna ancorato al viewport. */
+body.menu-open #nav.scrolled{
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+/* Sfondo del pannello sempre solido, a prescindere dallo scroll */
+#mobile-menu .menu-panel{ background:#F6F1E7; }
+#mobile-menu .menu-scrim{ background:rgba(23,18,15,.5); }
+
 /* ---------- Hero ---------- */
 .hero-bg{ background:
     radial-gradient(120% 90% at 78% 18%, rgba(168,50,63,.42) 0%, transparent 55%),

@@ -26,12 +26,14 @@
       if (!menu) return;
       menu.classList.add('translate-x-full');
       if (burger) burger.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('menu-open');
       document.body.style.overflow = '';
     }
     if (burger && menu) {
       burger.addEventListener('click', function () {
         menu.classList.remove('translate-x-full');
         burger.setAttribute('aria-expanded', 'true');
+        document.body.classList.add('menu-open');
         document.body.style.overflow = 'hidden';
       });
       menu.querySelectorAll('[data-close]').forEach(function (el) {
