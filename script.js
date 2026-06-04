@@ -121,6 +121,7 @@
       document.querySelectorAll('[data-lightbox]').forEach(function (a) {
         a.addEventListener('click', function (ev) {
           ev.preventDefault();
+          lbImg.style.opacity = '';
           lbImg.src = a.getAttribute('href');
           var inner = a.querySelector('img');
           lbImg.alt = inner ? inner.alt : '';
@@ -149,7 +150,12 @@
 
     /* ---------- Fallback immagini rotte ---------- */
     document.querySelectorAll('img').forEach(function (img) {
-      img.addEventListener('error', function () { img.style.opacity = '0'; }, { once: true });
+      img.addEventListener('error', function () {
+        // Ignora immagini senza src reale (es. #lb-img del lightbox parte con src=""):
+        // un src vuoto scatena un errore al load e nasconderebbe l'immagine.
+        if (!img.getAttribute('src')) return;
+        img.style.opacity = '0';
+      });
     });
   }
 
