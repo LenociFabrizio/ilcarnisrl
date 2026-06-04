@@ -46,6 +46,9 @@ img,svg{ display:block; max-width:100%; }
 .btn-fill::before{ content:""; position:absolute; inset:0; background:#17120F; transform:translateY(101%); transition:transform .5s var(--ease); z-index:0; }
 .btn-fill:hover::before{ transform:translateY(0); }
 .btn-fill span{ position:relative; z-index:1; transition:color .4s var(--ease); }
+/* In hover il riempimento diventa scuro (#17120F): il testo passa al colore
+   secondario chiaro così resta sempre leggibile (i due colori si alternano). */
+.btn-fill:hover span{ color:#F6F1E7; }
 
 /* ---------- Product cards ---------- */
 .pcard{ transition:transform .6s var(--ease), box-shadow .6s var(--ease); }
