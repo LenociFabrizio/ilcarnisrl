@@ -6,63 +6,65 @@
 <title>I.L. Carni SRL — Meat tradition and quality since 1971 | Apulian involtini</title>
 <meta name="description" content="I.L. Carni SRL, since 1971 specialists in Apulian involtini (u 'gnjmridd) and lamb meat processing. Quality, tradition and blast-chilling technology in Modugno (Bari). B2B nationwide distribution." />
 <meta name="theme-color" content="#5C1A22" />
-<link rel="canonical" href="https://www.ilcarnisrl.it/en.html" />
-<link rel="alternate" hreflang="it" href="index.html" />
-<link rel="alternate" hreflang="en" href="en.html" />
-<link rel="alternate" hreflang="es" href="es.html" />
-<link rel="alternate" hreflang="x-default" href="index.html" />
+<meta name="author" content="I.L. Carni SRL" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="geo.region" content="IT-BA" />
+<meta name="geo.placename" content="Modugno" />
+<link rel="canonical" href="https://www.ilcarnisrl.it/en" />
+<link rel="alternate" hreflang="it" href="https://www.ilcarnisrl.it/" />
+<link rel="alternate" hreflang="en" href="https://www.ilcarnisrl.it/en" />
+<link rel="alternate" hreflang="es" href="https://www.ilcarnisrl.it/es" />
+<link rel="alternate" hreflang="x-default" href="https://www.ilcarnisrl.it/" />
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="logo.png" />
+<link rel="apple-touch-icon" href="logo.png" />
 
 <!-- Open Graph -->
 <meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.ilcarnisrl.it/en" />
 <meta property="og:title" content="I.L. Carni SRL — Meat tradition and quality since 1971" />
 <meta property="og:description" content="Specialists in Apulian involtini and lamb meat processing. Quality, tradition and innovation since 1971." />
 <meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="it_IT" />
+<meta property="og:locale:alternate" content="es_ES" />
 <meta property="og:site_name" content="I.L. Carni SRL" />
+<meta property="og:image" content="https://www.ilcarnisrl.it/images/entrance.webp" />
+<meta property="og:image:alt" content="I.L. Carni SRL facility in Modugno (Bari), Italy" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="I.L. Carni SRL — Meat tradition and quality since 1971" />
+<meta name="twitter:description" content="Since 1971, specialists in Apulian involtini (u 'gnjmridd) and lamb meat processing in Modugno (Bari)." />
+<meta name="twitter:image" content="https://www.ilcarnisrl.it/images/entrance.webp" />
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
-<!-- Tailwind (Play CDN) -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          oxblood: '#5C1A22',
-          wine:    '#7A2530',
-          ember:   '#A8323F',
-          bone:    '#F6F1E7',
-          bone2:   '#EEE5D4',
-          char:    '#17120F',
-          char2:   '#241B16',
-          brass:   '#C49A55',
-          gold:    '#B98A3E',
-          muted:   '#6B5E54',
-        },
-        fontFamily: {
-          display: ['Fraunces', 'Georgia', 'serif'],
-          sans: ['"Hanken Grotesk"', 'system-ui', 'sans-serif'],
-        },
-        maxWidth: { content: '1240px' },
-      }
-    }
-  }
-</script>
+<!-- Tailwind compilato (CSS statico, niente JS a runtime) -->
+<link rel="stylesheet" href="tailwind.css" />
 
 <!-- Structured data (SEO) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "FoodEstablishment",
+  "@id": "https://www.ilcarnisrl.it/#business",
   "name": "I.L. Carni SRL",
-  "description": "Meat processing company specializing in Apulian involtini and lamb meat since 1971.",
+  "alternateName": "Meat Processing Industry",
+  "description": "Meat processing company specializing in Apulian involtini (u 'gnjmridd) and lamb meat since 1971.",
   "foundingDate": "1971",
   "url": "https://www.ilcarnisrl.it/",
+  "image": "https://www.ilcarnisrl.it/images/entrance.webp",
+  "logo": "https://www.ilcarnisrl.it/logo.png",
   "email": "ilcarnisrl@gmail.com",
   "telephone": "+39 328 65 56 299",
+  "priceRange": "€€",
+  "currenciesAccepted": "EUR",
+  "vatID": "IT05396390725",
+  "servesCuisine": "Apulian",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "1ª Traversa Viale dell'Artigianato, 12",
@@ -71,7 +73,13 @@
     "postalCode": "70026",
     "addressCountry": "IT"
   },
-  "openingHours": ["Mo-Fr 08:00-16:00", "Sa 08:00-12:00"]
+  "areaServed": { "@type": "Country", "name": "Italy" },
+  "hasMap": "https://maps.google.com/maps?q=1%C2%AA%20Traversa%20Viale%20dell%27Artigianato%2C%2012%2C%2070026%20Modugno%20BA",
+  "sameAs": ["https://www.facebook.com/profile.php?id=100086248512933"],
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "16:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "12:00" }
+  ]
 }
 </script>
 
@@ -116,7 +124,8 @@
     <a href="#top" class="flex items-center gap-3 group">
       <span class="grid place-items-center w-12 h-12 lg:w-14 lg:h-14 shrink-0 transition-transform duration-500 group-hover:rotate-[6deg]">
         <picture>
-          <img src="logo.png" alt="I.L. Carni SRL" width="56" height="56" fetchpriority="high" decoding="async" class="w-full h-full object-contain" />
+          <source srcset="images/logo.webp" type="image/webp" />
+          <img src="logo.png" alt="I.L. Carni SRL logo" width="56" height="56" fetchpriority="high" decoding="async" class="w-full h-full object-contain" />
         </picture>
       </span>
       <span class="leading-none">
@@ -615,7 +624,8 @@
         <div class="flex items-center gap-3 mb-5">
           <span class="grid place-items-center w-14 h-14 rounded-full bg-bone p-1.5 shadow-md">
             <picture>
-              <img src="logo.png" alt="I.L. Carni SRL" width="56" height="56" class="w-full h-full object-contain" loading="lazy" />
+              <source srcset="images/logo.webp" type="image/webp" />
+              <img src="logo.png" alt="I.L. Carni SRL logo" width="56" height="56" class="w-full h-full object-contain" loading="lazy" />
             </picture>
           </span>
           <span class="font-display font-semibold text-xl text-bone">I.L. Carni <span class="text-brass">SRL</span></span>

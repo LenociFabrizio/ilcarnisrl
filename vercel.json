@@ -12,7 +12,13 @@
       ]
     },
     {
-      "source": "/(logo\\.webp|logo\\.png|styles\\.css|script\\.js)",
+      "source": "/(logo\\.webp|logo\\.png|styles\\.css|script\\.js|tailwind\\.css)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
