@@ -10,12 +10,12 @@ img,svg{ display:block; max-width:100%; }
 .font-display{ font-optical-sizing:auto; }
 .eyebrow{ letter-spacing:.28em; text-transform:uppercase; font-weight:600; font-size:.72rem; }
 
-/* ---------- Performance: rendering progressivo delle sezioni off-screen ---------- */
-.cv-auto{ content-visibility:auto; }
-.cv-700{ contain-intrinsic-size:1px 700px; }
-.cv-800{ contain-intrinsic-size:1px 800px; }
-.cv-900{ contain-intrinsic-size:1px 900px; }
-.cv-1200{ contain-intrinsic-size:1px 1200px; }
+/* ---------- Performance: rendering progressivo delle sezioni off-screen ----------
+   NOTA: content-visibility:auto + contain-intrinsic-size sono stati RIMOSSI.
+   Le altezze stimate delle sezioni non ancora renderizzate non coincidevano
+   con quelle reali, perciò gli scroll verso le ancore (#azienda, #storia,
+   #prodotti, #qualita, #galleria, #contatti) atterravano nel punto sbagliato.
+   Le classi cv-auto / cv-700 ... restano negli HTML ma non hanno più effetto. */
 
 /* ---------- Grain ---------- */
 .grain::before{
@@ -70,20 +70,16 @@ img,svg{ display:block; max-width:100%; }
 .navlink:hover::after, .navlink.active::after{ transform:scaleX(1); }
 
 /* ---------- Mobile menu overlay ----------
-   #mobile-menu è position:fixed e vive dentro <header id="nav">.
-   Dopo lo scroll, #nav.scrolled applica backdrop-filter, che rende la
-   navbar un "containing block" per i figli fixed: il menu non si ancora
-   più al viewport ma alla barra, perciò sfondo scuro e pannello coprono
-   solo l'altezza della navbar e il testo si confonde col contenuto.
-   Mentre il menu è aperto disattiviamo il backdrop-filter della navbar
-   (comunque coperta dall'overlay) così il menu torna ancorato al viewport. */
-body.menu-open #nav.scrolled{
-  backdrop-filter:none;
-  -webkit-backdrop-filter:none;
-}
-/* Sfondo del pannello sempre solido, a prescindere dallo scroll */
+   #mobile-menu è position:fixed e ora vive come figlio diretto di <body>,
+   FUORI da <header id="nav">. Così resta sempre ancorato al viewport e non
+   risente di backdrop-filter / transform / overflow della navbar (che
+   altrimenti diventava "containing block" dei figli fixed, facendo coprire
+   al menu solo l'altezza della barra). */
 #mobile-menu .menu-panel{ background:#F6F1E7; }
 #mobile-menu .menu-scrim{ background:rgba(23,18,15,.5); }
+/* A menu aperto blocchiamo lo scroll di fondo e nascondiamo il bottone
+   WhatsApp (z-index alto) che altrimenti galleggerebbe sopra l'overlay. */
+body.menu-open #wa-float{ display:none; }
 
 /* ---------- Hero ---------- */
 .hero-bg{ background:

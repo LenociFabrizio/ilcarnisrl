@@ -41,6 +41,48 @@
       });
     }
 
+    /* ---------- Smooth scroll verso le ancore con offset navbar ----------
+       La navbar è sticky: calcoliamo a runtime la sua altezza reale così il
+       titolo della sezione non finisce mai nascosto sotto la barra. Vale
+       identico su desktop e mobile (il menu mobile viene chiuso prima). */
+    var prefersReduced = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function navOffset() {
+      var n = document.getElementById('nav');
+      return (n ? n.offsetHeight : 80) + 12; // + piccolo margine di respiro
+    }
+
+    function scrollToHash(hash) {
+      var target;
+      try { target = document.querySelector(hash); } catch (e) { return false; }
+      if (!target) return false;
+      var top = target.getBoundingClientRect().top + window.pageYOffset - navOffset();
+      if (top < 0) top = 0;
+      window.scrollTo({ top: top, behavior: prefersReduced ? 'auto' : 'smooth' });
+      return true;
+    }
+
+    Array.prototype.slice.call(document.querySelectorAll('a[href^="#"]'))
+      .forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (!href || href.length < 2) return; // ignora href="#" puri
+        a.addEventListener('click', function (ev) {
+          if (!document.querySelector(href)) return; // bersaglio assente: lascia il default
+          ev.preventDefault();
+          closeMenu();                 // se il menu mobile è aperto, chiudilo
+          scrollToHash(href);
+          if (history.pushState) history.pushState(null, '', href);
+        });
+      });
+
+    // Apertura diretta con hash nell'URL: riallinea con l'offset corretto
+    if (window.location.hash.length > 1) {
+      window.addEventListener('load', function () {
+        setTimeout(function () { scrollToHash(window.location.hash); }, 200);
+      });
+    }
+
     /* ---------- Scroll reveal (resiliente) ---------- */
     var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
     function reveal(el) { el.classList.add('in'); }
